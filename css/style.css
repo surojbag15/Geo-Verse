@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
-
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
 html,
 body {
   overflow-x: hidden;
@@ -18,7 +18,7 @@ body {
 }
 
 .container {
-  max-width: 1620px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 0 15px;
   width: 100%;
@@ -31,6 +31,17 @@ ul {
 a {
   text-decoration: none;
   display: inline-block;
+}
+
+.row {
+  margin: 0 -15px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.col-6 {
+  width: 50%;
+  padding: 0 15px;
 }
 /*=============* Header Section *================ */
 .glass-navbar {
@@ -45,11 +56,7 @@ a {
   padding: 0 15px;
 
   /* Glass background */
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.35),
-    rgba(255, 255, 255, 0.15)
-  );
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15));
 
   /* Frost / Refraction */
   backdrop-filter: blur(20px);
@@ -90,6 +97,7 @@ a {
   font-family: "Lexend", sans-serif;
   color: var(--white);
   font-size: 19px;
+  transition: color 0.3s ease;
 }
 .nav-items {
   margin-right: 52px;
@@ -99,11 +107,14 @@ a {
 }
 .free-trial {
   padding: 10px;
-  background: var(--btn-blue);
+
   font-family: "Lexend", sans-serif;
   color: var(--white);
   border-radius: 10px;
   margin-right: 25px;
+}
+.free-trial:hover {
+  background: var(--btn-blue);
 }
 .sign-up {
   padding: 10px;
@@ -113,40 +124,187 @@ a {
   border-radius: 10px;
   margin-right: 25px;
 }
+.sign-up:hover {
+  background: var(--btn-blue);
+}
 .nav-links:hover {
   color: var(--btn-blue);
 }
-.mode {
-  display: flex;
-  align-items: center;
+
+/* From Uiverse.io by cuzpq */
+.theme-checkbox {
+  --toggle-size: 16px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 6.25em;
+  height: 3.125em;
+  background: -webkit-gradient(
+      linear,
+      left top,
+      right top,
+      color-stop(50%, #efefef),
+      color-stop(50%, #4a6cf7)
+    )
+    no-repeat;
+  background: -o-linear-gradient(left, #efefef 50%, #4a6cf7 50%) no-repeat;
+  background: linear-gradient(to right, #efefef 50%, #4a6cf7 50%) no-repeat;
+  background-size: 205%;
+  background-position: 0;
+  -webkit-transition: 0.4s;
+  -o-transition: 0.4s;
+  transition: 0.4s;
+  border-radius: 99em;
+  position: relative;
+  cursor: pointer;
+  font-size: var(--toggle-size);
 }
-.mode {
-  background: var(--btn-blue);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--white);
-  padding: 6px;
-  border-radius: 50px;
-}
-.night {
-  display: flex;
-  border: 1px solid var(--white);
+
+.theme-checkbox::before {
+  content: "";
+  width: 2.25em;
+  height: 2.25em;
+  position: absolute;
+  top: 0.438em;
+  left: 0.438em;
+  background: -webkit-gradient(
+      linear,
+      left top,
+      right top,
+      color-stop(50%, #efefef),
+      color-stop(50%, #4a6cf7)
+    )
+    no-repeat;
+  background: -o-linear-gradient(left, #efefef 50%, #4a6cf7 50%) no-repeat;
+  background: linear-gradient(to right, #efefef 50%, #4a6cf7 50%) no-repeat;
+  background-size: 205%;
+  background-position: 100%;
   border-radius: 50%;
-  padding: 5px;
-  margin-right: 25px;
-  background: rgba(255, 255, 255, 0.35);
+  -webkit-transition: 0.4s;
+  -o-transition: 0.4s;
+  transition: 0.4s;
 }
-.light {
-  display: flex;
+
+.theme-checkbox:checked::before {
+  left: calc(100% - 2.25em - 0.438em);
+  background-position: 0;
 }
+
+.theme-checkbox:checked {
+  background-position: 100%;
+}
+
 /*=============* Banner Section *================ */
 .banner-sec {
-  width: 100%;
-  height: 1057px;
-  background: url(../asset/banner-bg.png);
-  background-size: cover;
+  min-height: 1057px;
+  background: url("../asset/banner-bg.png") center / cover no-repeat;
   background-position: bottom;
-  background-repeat: no-repeat;
 }
+.banner-row {
+  min-height: 957px;
+  align-items: center;
+}
+
+.title-1 {
+  font-family: "Lexend", sans-serif;
+  color: var(--white);
+  font-size: 60px;
+  font-weight: bold;
+}
+.banner-content > p {
+  font-family: "Inter", sans-serif;
+  color: var(--white);
+  font-size: 26px;
+  margin: 55px auto 70px;
+  font-weight: lighter;
+}
+
+.button {
+  font-family: "Lexend", sans-serif;
+  font-size: 19px;
+  line-height: 1;
+  text-decoration: none;
+  display: inline-flex;
+  border: none;
+  cursor: pointer;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+  border-radius: 10rem;
+  font-weight: 600;
+  padding: 14px 28px;
+  padding-left: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 0.3s;
+}
+.button:first-child {
+  margin-right: 65px;
+}
+
+.button__icon-wrapper {
+  margin-left: 16px;
+  flex-shrink: 0;
+  width: 25px;
+  height: 25px;
+  position: relative;
+  color: var(--clr);
+  background-color: #fff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.button:hover {
+  background: var(--btn-blue);
+}
+
+.button:hover .button__icon-wrapper {
+  color: var(--btn-blue);
+}
+
+.btn-icon-svg-copy {
+  position: absolute;
+  transform: translate(-150%, 150%);
+}
+
+.button:hover .btn-icon-svg:first-child {
+  transition: transform 0.3s ease-in-out;
+  transform: translate(150%, -150%);
+}
+
+.button:hover .btn-icon-svg-copy {
+  transition: transform 0.3s ease-in-out 0.1s;
+  transform: translate(0);
+}
+
+.image-wrap {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.image-wrap img {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+/* Back blue layer */
+.image-wrap::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15));
+  z-index: 0;
+}
+
 /* ======================MEDIA SCREEN================= */
 @media screen and (max-width: 1322px) {
   .light {
